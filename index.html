@@ -19,7 +19,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=80">
+  <link rel="stylesheet" href="styles.css?v=84">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -82,19 +82,19 @@
            plus ici, et le même data-filter en data-category sur le
            <li> du projet. Le script fait le reste. -->
       <div class="works__filters" data-works-filters role="group" aria-label="Filter projects by category" data-reveal style="--i:1">
-        <button class="works__filter small-caps" type="button" data-filter="all" aria-pressed="true"><span class="works__filter-dot" aria-hidden="true"></span>All</button>
-        <button class="works__filter small-caps" type="button" data-filter="identity" aria-pressed="false"><span class="works__filter-dot" aria-hidden="true"></span>Identity &amp; App</button>
-        <button class="works__filter small-caps" type="button" data-filter="editorial" aria-pressed="false"><span class="works__filter-dot" aria-hidden="true"></span>Editorial Design</button>
-        <button class="works__filter small-caps" type="button" data-filter="art-direction" aria-pressed="false"><span class="works__filter-dot" aria-hidden="true"></span>Art Direction</button>
-        <button class="works__filter small-caps" type="button" data-filter="educational" aria-pressed="false"><span class="works__filter-dot" aria-hidden="true"></span>Educational</button>
-        <button class="works__filter small-caps" type="button" data-filter="exploration" aria-pressed="false"><span class="works__filter-dot" aria-hidden="true"></span>Exploration</button>
+        <button class="works__filter" style="--r:-2deg" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="works__filter" style="--r:2.5deg" type="button" data-filter="identity" aria-pressed="false">Identity &amp; App</button>
+        <button class="works__filter" style="--r:-1.5deg" type="button" data-filter="editorial" aria-pressed="false">Editorial Design</button>
+        <button class="works__filter" style="--r:3deg" type="button" data-filter="art-direction" aria-pressed="false">Art Direction</button>
+        <button class="works__filter" style="--r:-2.5deg" type="button" data-filter="educational" aria-pressed="false">Educational</button>
+        <button class="works__filter" style="--r:1.5deg" type="button" data-filter="exploration" aria-pressed="false">Exploration</button>
       </div>
 
       <ul class="works__grid">
         <li class="work" data-category="identity" data-reveal style="--i:0">
           <a class="work__link" href="projets/ny-sign-museum.html">
             <figure class="work__figure">
-              <img src="images/ny-sign-museum/thumb.jpg" alt="New York Sign Museum — the museum's exterior sign, lit in neon at dusk" loading="lazy" width="1200" height="1200">
+              <img src="images/ny-sign-museum/thumb-logo.jpg?v=2" alt="New York Sign Museum logo, white script on Night Blue" loading="lazy" width="1200" height="1200">
             </figure>
             <div class="work__caption">
               <h3 class="work__name">New York Sign Museum</h3>
@@ -124,14 +124,14 @@
             </div>
           </a>
         </li>
-        <li class="work" data-category="identity" data-reveal style="--i:3">
+        <li class="work" data-category="identity art-direction" data-reveal style="--i:3">
           <a class="work__link" href="projets/kinnect.html">
             <figure class="work__figure">
               <img src="images/kinnect/Kinnect.png" alt="Kinnect — identity overview: logotype, application and card deck" loading="lazy" width="4500" height="5625">
             </figure>
             <div class="work__caption">
               <h3 class="work__name">Kinnect</h3>
-              <p class="work__tag small-caps">[&thinsp;Identity &amp; App&thinsp;]</p>
+              <p class="work__tag small-caps">[&thinsp;Identity &amp; Art Direction&thinsp;]</p>
             </div>
           </a>
         </li>
@@ -210,6 +210,6 @@
     <p class="small-caps site-footer__colophon">Set in Instrument Serif &amp; Montserrat — designed &amp; built by hand — New York, <span data-clock>--:--:--</span> — © 2026 Constance Dugauguez. All rights reserved.</p>
   </footer>
 
-  <script src="main.js?v=18" defer></script>
+  <script src="main.js?v=19" defer></script>
 </body>
 </html>

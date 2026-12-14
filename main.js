@@ -262,7 +262,10 @@
       });
 
       works.forEach((work) => {
-        work.hidden = wanted !== 'all' && work.dataset.category !== wanted;
+        /* un projet peut avoir plusieurs catégories, séparées par
+           des espaces : data-category="identity art-direction" */
+        const cats = work.dataset.category.split(' ');
+        work.hidden = wanted !== 'all' && !cats.includes(wanted);
         /* Un projet resté sous le pli n'a jamais croisé l'observateur
            de défilement : réaffiché par un filtre, il resterait à
            l'opacité zéro. On le déclare vu. */
