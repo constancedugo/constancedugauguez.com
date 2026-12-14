@@ -1692,6 +1692,294 @@ a {
   }
 }
 
+/* — Projet : New York Sign Museum — */
+/* Un système de marque se montre mieux reconstruit qu’en captures :
+   le logo posé sur ses deux fonds, les couleurs en vrais aplats,
+   la police en vraie police. Les pages du guide viennent ensuite,
+   en bande qu’on feuillette. Les couleurs du projet restent ici et
+   ne débordent jamais sur le reste du site. */
+
+.brand-panel__stage {
+  display: grid;
+  place-items: center;
+  height: clamp(15rem, 26vw, 24rem);
+  padding: 8%;
+}
+
+.brand-panel--paper .brand-panel__stage { background: #F9F1EA; }
+.brand-panel--night .brand-panel__stage { background: #0349AB; }
+
+.project-plates .brand-panel__stage img {
+  width: 100%;
+  height: 100%;
+  max-width: 34rem;
+  object-fit: contain;
+}
+
+/* le sous-logo voisine une page du guide en 16:9 : même hauteur */
+.brand-panel.span-1-6 .brand-panel__stage {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Petit titre de bloc : le seul endroit de la page où une section
+   s’annonce, parce que la couleur et la police ne s’expliquent pas
+   d’elles-mêmes comme une photo. */
+.nysm-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.nysm-block-head__title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin: 0;
+}
+
+.nysm-block-head__hint {
+  color: var(--ink-dim);
+  margin: 0;
+}
+
+/* — Palette — */
+
+.palette__row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+}
+
+.palette__row li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 700ms var(--ease);
+}
+
+.palette__row li:hover,
+.palette__row li:focus-within {
+  flex-grow: 1.9;
+}
+
+.swatch {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  cursor: copy;
+  background: var(--c);
+  color: var(--t);
+  padding: clamp(0.9rem, 1.6vw, 1.5rem);
+}
+
+.swatch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -6px;
+}
+
+.palette__row--core .swatch { height: clamp(11rem, 20vw, 17rem); }
+.palette__row--accent .swatch { height: clamp(6rem, 10vw, 8.5rem); }
+
+.swatch__name {
+  font-family: "Poppins", var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  line-height: 1.05;
+}
+
+.swatch__hex {
+  opacity: 0.85;
+}
+
+.palette__note {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-dim);
+}
+
+/* au téléphone, quatre colonnes coupaient les noms : deux par rangée */
+@media (max-width: 44rem) {
+  .palette__row {
+    flex-wrap: wrap;
+  }
+
+  .palette__row li,
+  .palette__row li:hover,
+  .palette__row li:focus-within {
+    flex: 0 0 50%;
+  }
+
+  .palette__row--core .swatch { height: 8.5rem; }
+  .palette__row--accent .swatch { height: 6rem; }
+}
+
+/* — Spécimen — */
+
+.specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-6);
+  background: #F9F1EA;
+  color: #121A33;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  font-family: "Poppins", var(--font-sans);
+}
+
+.specimen__aa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: #0349AB;
+  color: #F9F1EA;
+  font-weight: 600;
+  font-size: clamp(5rem, 14vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.specimen__name {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0 0 var(--space-3);
+}
+
+.specimen__weights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.specimen__weights li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-3);
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(18, 26, 51, 0.15);
+}
+
+.specimen__weights .small-caps {
+  color: #0349AB;
+}
+
+.specimen__line {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.specimen__abc {
+  margin: var(--space-3) 0 0;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+
+@media (max-width: 44rem) {
+  .specimen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .specimen__aa {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* — Fenêtre de navigateur autour de la vidéo du site — */
+
+.browser {
+  background: #121A33;
+  padding: 0 0.35rem 0.35rem;
+}
+
+.browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+}
+
+.browser__bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(249, 241, 234, 0.35);
+}
+
+.browser__bar p {
+  margin: 0 auto;
+  padding-right: 1.6rem;
+  font-size: 0.6875rem;
+  color: rgba(249, 241, 234, 0.7);
+}
+
+/* — Bande de pages à feuilleter — */
+/* Pleine largeur pour qu’elle déborde des deux côtés et invite au
+   geste, mais la première page s’aligne sur la marge de la grille. */
+
+.strip {
+  --gutter: max(var(--space-4), calc((100vw - 84rem) / 2));
+  margin-top: var(--space-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-dim) transparent;
+  cursor: grab;
+  outline-offset: 4px;
+}
+
+.strip.is-grabbing {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.strip__track {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter) var(--space-3);
+  display: flex;
+  gap: var(--space-3);
+  width: max-content;
+}
+
+.strip__item {
+  width: min(78vw, 38rem);
+  scroll-snap-align: start;
+}
+
+.strip__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 1px rgba(88, 1, 25, 0.08);
+  transition: transform 700ms var(--ease);
+}
+
+.strip__item p {
+  margin: var(--space-1) 0 0;
+}
+
+.strip:not(.is-grabbing) .strip__item:hover img {
+  transform: translateY(-0.4rem);
+}
+
+.nysm-flip__pdf {
+  margin: var(--space-4) 0 0;
+}
+
 /* — Navigation entre projets (fin de page) — */
 /* Trois vignettes cliquables plutôt qu’un seul lien « projet
    suivant » : le lecteur voit où il va et choisit. */
