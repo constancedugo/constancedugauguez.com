@@ -21,7 +21,7 @@
   <!-- Poppins : seulement ici, pour le spécimen — c'est la police du projet, pas celle du site -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="../styles.css?v=80">
+  <link rel="stylesheet" href="../styles.css?v=81">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -200,29 +200,66 @@
       </div>
     </section>
 
-    <!-- ═══ Feuilleter les guidelines ═══ -->
-    <!-- Pour changer de pages : remplace les slide-XX.jpg (1600 × 900)
-         dans images/ny-sign-museum/ et le numéro dans la légende. -->
+    <!-- ═══ Le système, dans le détail ═══ -->
+    <!-- Les pages techniques du guide, chacune avec ses chiffres en
+         légende : c'est là que se voit la rigueur. Pour en changer :
+         rendre la page en 1600 × 900 dans images/ny-sign-museum/
+         (slide-XX.jpg), puis copier un <li>. -->
     <section class="project-section nysm-flip" aria-labelledby="nysm-flip">
       <div class="project-grid">
         <div class="nysm-block-head span-1-12">
-          <h2 class="nysm-block-head__title" id="nysm-flip">Flip through the guidelines</h2>
-          <p class="small-caps nysm-block-head__hint">44 pages — drag or scroll&thinsp;→</p>
+          <h2 class="nysm-block-head__title" id="nysm-flip">The system, in detail</h2>
+          <p class="small-caps nysm-block-head__hint">From the 44-page guidelines — drag or scroll&thinsp;→</p>
         </div>
       </div>
 
-      <div class="strip" data-strip tabindex="0" aria-label="Pages from the brand guidelines">
+      <div class="strip" data-strip tabindex="0" aria-label="Technical pages from the brand guidelines">
         <ul class="strip__track">
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-01.jpg" alt="Cover: Brand Guidelines, with the logo beside a red neon sign" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;01 — Cover</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-03.jpg" alt="Contents: nine sections, from Brand to Files" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;03 — What’s inside</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-10.jpg" alt="Logo variations: main logo, reversed and submark" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;10 — Logo variations</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-11.jpg" alt="Clear space and minimum size for the logo" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;11 — Clear space</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-15.jpg" alt="Accent palette: Ferry Orange, Subway Green, Skyline Blue, Brick Red" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;15 — Accent palette</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-17.jpg" alt="Accessibility: contrast ratings for every text and background pairing" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;17 — Accessibility</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-21.jpg" alt="Typography hierarchy, from display to caption" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;21 — Hierarchy</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-25.jpg" alt="The grid: twelve columns, margins and baseline" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;25 — The grid</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-30.jpg" alt="Photography do and don't, with example photos" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;30 — Photography</p></li>
-          <li class="strip__item"><img src="../images/ny-sign-museum/slide-33.jpg" alt="Social media posts: text post, photo post, event post and story" loading="lazy" width="1600" height="900" draggable="false"><p class="small-caps">p.&thinsp;33 — Social media</p></li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-11.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-11.jpg" alt="Guidelines page 11: Clear space around the logo equal to the height of the S, and minimum sizes" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;11 — Clear space & minimum size</p>
+            <p class="strip__spec">Clear space = the height of the S in Museum · minimum 25&thinsp;mm in print, 120&thinsp;px on screen, below that the submark takes over</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-16.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-16.jpg" alt="Guidelines page 16: How to use color: proportion bar and four rules with examples" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;16 — Color proportions</p>
+            <p class="strip__spec">Paper 50% · Night Blue 25% · NY Yellow 15% · accents 10% together, one per piece</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-17.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-17.jpg" alt="Guidelines page 17: Contrast table rating every text and background pairing against WCAG" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;17 — Contrast & accessibility</p>
+            <p class="strip__spec">Every text / background pair scored against WCAG AA: 4.5:1 for small text, 3:1 for headlines. Paper on Night Blue 7.4:1, Paper on NY Yellow 1.4:1 — never</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-21.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-21.jpg" alt="Guidelines page 21: Typography hierarchy from display to caption, with size, leading and tracking for each level" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;21 — Type hierarchy</p>
+            <p class="strip__spec">Six levels, from Display 150 to Caption 16 · leading 100–155% · tracking −2% to +6% · lines of 55–75 characters</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-23.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-23.jpg" alt="Guidelines page 23: Four typography mistakes to avoid, each shown on a color panel" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;23 — Type misuse</p>
+            <p class="strip__spec">No long text in caps · no squeezed tracking · no centered paragraphs · no swapping the typeface</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-25.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-25.jpg" alt="Guidelines page 25: The grid: twelve columns with margins, gutter and baseline marked" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;25 — The grid</p>
+            <p class="strip__spec">1920 × 1080 · 12 columns of 118&thinsp;px · 24&thinsp;px gutter · margins 120 / 96 / 120&thinsp;px · 8&thinsp;px baseline</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-32.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-32.jpg" alt="Guidelines page 32: Digital guidelines: button styles, alt text and motion rules" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;32 — Digital rules</p>
+            <p class="strip__spec">Pill buttons: full radius, 1.5&thinsp;px outline, 3&thinsp;px hard shadow, Poppins Medium 16, 14 × 32&thinsp;px padding · alt text on every photo · motion: a slow 0.6&thinsp;s flicker, never a flash</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-41.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-41.jpg" alt="Guidelines page 41: Table of file types and when to use or avoid each one" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;41 — File types</p>
+            <p class="strip__spec">SVG for screens · vector PDF for print · transparent PNG for slides · JPG for photos only · CMYK for print, RGB for screens</p>
+          </li>
+          <li class="strip__item">
+            <a class="strip__link" href="../images/ny-sign-museum/slide-42.jpg" target="_blank" rel="noopener"><img src="../images/ny-sign-museum/slide-42.jpg" alt="Guidelines page 42: File naming rule with examples and the six folder structure" loading="lazy" width="1600" height="900" draggable="false"></a>
+            <p class="small-caps strip__label">p.&thinsp;42 — Naming & organization</p>
+            <p class="strip__spec">NYSM_Asset_Variant_ColorMode_v01.ext · six folders, 01_Logo to 06_Archive · never overwrite a version</p>
+          </li>
         </ul>
       </div>
 
@@ -274,7 +311,7 @@
       </nav>
     </div>
 
-    <p class="small-caps site-footer__colophon">Set in Instrument Serif &amp; Montserrat — designed &amp; built by hand — New York &amp; Montreal, <span data-clock>--:--:--</span> — © 2026 Constance Dugauguez</p>
+    <p class="small-caps site-footer__colophon">Set in Instrument Serif &amp; Montserrat — designed &amp; built by hand — New York &amp; Montreal, <span data-clock>--:--:--</span> — © 2026 Constance Dugauguez. All rights reserved.</p>
   </footer>
 
   <script src="../main.js?v=18" defer></script>
