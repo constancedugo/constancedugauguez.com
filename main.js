@@ -271,6 +271,100 @@
     });
   }
 
+  /* ── Les pastilles de compétences (page About) ───────────── */
+
+  /* Sans JS, elles sont déjà posées autour du titre. Le script ne
+     fait que les faire tomber à l'arrivée, et les rendre mobiles
+     à la souris — on peut les pousser, les lancer, elles restent
+     sur la table. */
+
+  const table = document.querySelector('[data-skills]');
+
+  if (table) {
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      table.classList.add('is-armed');
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          table.classList.add('is-dropped');
+          io.disconnect();
+        }
+      }, { threshold: 0.35 });
+      io.observe(table);
+    }
+
+    const sourisFine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 44.0625rem)');
+
+    if (sourisFine.matches) {
+      table.classList.add('is-draggable');
+
+      table.querySelectorAll('.pill-slot').forEach((slot) => {
+        let dx = 0, dy = 0, startX = 0, startY = 0, ox = 0, oy = 0;
+        let vx = 0, vy = 0, lastX = 0, lastY = 0, lastT = 0, glisse = null;
+
+        const poser = () => {
+          slot.style.setProperty('--dx', `${dx}px`);
+          slot.style.setProperty('--dy', `${dy}px`);
+        };
+
+        /* la pastille ne sort pas de la table */
+        const borner = () => {
+          const t = table.getBoundingClientRect();
+          const r = slot.getBoundingClientRect();
+          let rebond = false;
+          if (r.left < t.left)     { dx += t.left - r.left;     vx = -vx * 0.5; rebond = true; }
+          if (r.right > t.right)   { dx -= r.right - t.right;   vx = -vx * 0.5; rebond = true; }
+          if (r.top < t.top)       { dy += t.top - r.top;       vy = -vy * 0.5; rebond = true; }
+          if (r.bottom > t.bottom) { dy -= r.bottom - t.bottom; vy = -vy * 0.5; rebond = true; }
+          if (rebond) poser();
+        };
+
+        slot.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          cancelAnimationFrame(glisse);
+          slot.setPointerCapture(e.pointerId);
+          slot.classList.add('is-dragging');
+          startX = e.clientX; startY = e.clientY; ox = dx; oy = dy;
+          lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+          vx = vy = 0;
+          e.preventDefault();
+        });
+
+        slot.addEventListener('pointermove', (e) => {
+          if (!slot.hasPointerCapture(e.pointerId)) return;
+          const now = performance.now();
+          const dt = Math.max(now - lastT, 1);
+          vx = (e.clientX - lastX) / dt * 16;
+          vy = (e.clientY - lastY) / dt * 16;
+          lastX = e.clientX; lastY = e.clientY; lastT = now;
+          dx = ox + e.clientX - startX;
+          dy = oy + e.clientY - startY;
+          poser();
+          borner();
+        });
+
+        const lacher = (e) => {
+          if (!slot.hasPointerCapture(e.pointerId)) return;
+          slot.releasePointerCapture(e.pointerId);
+          slot.classList.remove('is-dragging');
+          if (reduceMotion) return;
+          /* un petit élan, qui s'éteint par frottement */
+          const elan = () => {
+            vx *= 0.92; vy *= 0.92;
+            if (Math.abs(vx) < 0.2 && Math.abs(vy) < 0.2) return;
+            dx += vx; dy += vy;
+            poser();
+            borner();
+            glisse = requestAnimationFrame(elan);
+          };
+          glisse = requestAnimationFrame(elan);
+        };
+
+        slot.addEventListener('pointerup', lacher);
+        slot.addEventListener('pointercancel', lacher);
+      });
+    }
+  }
+
   /* ── Petit mot pour les curieuses et curieux ──────────────── */
 
   console.log(
