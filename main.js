@@ -251,6 +251,36 @@
        d'avant, il fallait renuméroter les projets visibles à chaque
        clic, sans quoi la grille se trouait.) */
 
+    /* Rythme 2 – 3 – 2… : une rangée de deux grandes vignettes, puis
+       trois carrées, et ainsi de suite. La dernière rangée s'ajuste
+       pour qu'aucun projet ne reste seul : 7 → 2·3·2, 8 → 2·3·3,
+       6 → 2·2·2. Recalculé à chaque filtre. */
+    const rowSizes = (n) => {
+      if (n <= 3) return [n];
+      const rows = [];
+      let rest = n;
+      for (let i = 0; rest > 0; i++) {
+        let k = i % 2 === 0 ? 2 : 3;
+        if (rest <= 3) k = rest;
+        else if (rest - k === 1) k = k === 3 ? 2 : 3;
+        rows.push(k);
+        rest -= k;
+      }
+      return rows;
+    };
+
+    const balance = () => {
+      const visible = works.filter((work) => !work.hidden);
+      let index = 0;
+      rowSizes(visible.length).forEach((size) => {
+        for (let j = 0; j < size; j++) {
+          visible[index++].dataset.size = size === 3 ? 'sm' : 'lg';
+        }
+      });
+    };
+
+    balance();
+
     filterBar.addEventListener('click', (event) => {
       const button = event.target.closest('[data-filter]');
       if (!button) return;
@@ -271,6 +301,8 @@
            l'opacité zéro. On le déclare vu. */
         work.classList.add('is-visible');
       });
+
+      balance();
     });
   }
 

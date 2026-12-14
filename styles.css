@@ -589,7 +589,10 @@ a {
    exactement comme le troisième. */
 .works__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* six colonnes : une rangée de deux grandes (3 + 3) ou de trois
+     carrées (2 + 2 + 2). Le script choisit le rythme selon le nombre
+     de projets visibles, pour qu'aucun ne reste seul sur sa rangée. */
+  grid-template-columns: repeat(6, 1fr);
   column-gap: var(--space-6);
   /* gouttière verticale plus généreuse que l'horizontale : sans
      cadre, c'est elle seule qui dit où finit une rangée */
@@ -602,6 +605,11 @@ a {
 
 .work {
   display: block;
+  grid-column: span 2;
+}
+
+.work[data-size="lg"] {
+  grid-column: span 3;
 }
 
 /* Quatre positions qui se répètent, deux projets par rangée, jamais
@@ -628,6 +636,7 @@ a {
 }
 
 .work__figure {
+  position: relative;
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius);
@@ -652,6 +661,41 @@ a {
 .work__link:hover .work__figure img,
 .work__link:focus-visible .work__figure img {
   transform: scale(1.02);
+}
+
+/* les grandes vignettes passent en paysage : pleine largeur de
+   demi-rangée en carré, elles feraient deux fois la hauteur des autres */
+.work[data-size="lg"] .work__figure img {
+  aspect-ratio: 4 / 3;
+}
+
+/* Seconde image, révélée au survol : un autre regard sur le projet
+   avant même d'y entrer. Seulement avec une vraie souris — au doigt,
+   le premier toucher doit ouvrir la page, pas changer l'image. */
+.work__figure .work__alt {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  opacity: 0;
+  transition: opacity 500ms var(--ease), transform 900ms var(--ease);
+}
+
+.work[data-size="lg"] .work__figure .work__alt {
+  aspect-ratio: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work__link:hover .work__alt,
+  .work__link:focus-visible .work__alt {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work__alt {
+    display: none;
+  }
 }
 
 /* Une seule ligne sous l’image, et rien pour la tenir : le filet
@@ -705,6 +749,16 @@ a {
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--space-2);
     row-gap: var(--space-5);
+  }
+
+  /* au téléphone, plus de rythme : deux carrés par rangée */
+  .work,
+  .work[data-size="lg"] {
+    grid-column: auto;
+  }
+
+  .work[data-size="lg"] .work__figure img {
+    aspect-ratio: 1 / 1;
   }
 
   /* 160 px ne tiennent pas un nom et son étiquette côte à côte */
